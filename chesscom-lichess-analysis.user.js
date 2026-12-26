@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Chess.com → Lichess analysis
 // @namespace    github.com/Boreo/chesscom-lichess-analysis
-// @version      2026.12.26.1
+// @version      2026.12.26.2
 // @updateURL    https://raw.githubusercontent.com/Boreo/chesscom-lichess-analysis/main/chesscom-lichess-analysis.user.js
 // @downloadURL  https://raw.githubusercontent.com/Boreo/chesscom-lichess-analysis/main/chesscom-lichess-analysis.user.js
 // @homepageURL  https://github.com/Boreo/chesscom-lichess-analysis
@@ -153,10 +153,10 @@
       );
       if (!m) return;
       const gameId = m[1];
-      const pending = String(GM_getValue(PENDING_KEY) || "");
+      const pending = String((await GM_getValue(PENDING_KEY)) || "");
       const deviceOnly = pending === gameId + DEVICE_SUFFIX;
       if (pending !== gameId && !deviceOnly) return;
-      GM_setValue(PENDING_KEY, ""); // one-shot, even if the steps below fail
+      await GM_setValue(PENDING_KEY, ""); // one-shot, even if the steps below fail
 
       // The underboard's handlers are bound once the analysis board has booted.
       if (!(await waitFor(".analyse__controls.analyse-controls", 20000))) {
@@ -287,7 +287,7 @@
     try {
       const pgn = await getPGNViaShareDialog();
       const id = await importToLichess(pgn);
-      GM_setValue(PENDING_KEY, deviceOnly ? id + DEVICE_SUFFIX : id);
+      await GM_setValue(PENDING_KEY, deviceOnly ? id + DEVICE_SUFFIX : id);
       const url = `https://lichess.org/game/${id}${
         playedBlack(pgn) ? "/black" : ""
       }`;
