@@ -1,14 +1,14 @@
 // ==UserScript==
 // @name         Chess.com → Lichess analysis
 // @namespace    github.com/Boreo/chesscom-lichess-analysis
-// @version      2026.12.26
+// @version      2026.12.26.1
 // @updateURL    https://raw.githubusercontent.com/Boreo/chesscom-lichess-analysis/main/chesscom-lichess-analysis.user.js
 // @downloadURL  https://raw.githubusercontent.com/Boreo/chesscom-lichess-analysis/main/chesscom-lichess-analysis.user.js
 // @homepageURL  https://github.com/Boreo/chesscom-lichess-analysis
 // @supportURL   https://github.com/Boreo/chesscom-lichess-analysis/issues
 // @description  Adds "Analyse on Lichess" buttons to chess.com's game-over popup and the icon row under the moves, and opens the game's analysis on lichess.org.
 // @author       Boreo
-// @license      MIT
+// @license      LicenseRef-MITNC-1.0
 // @match        https://www.chess.com/*
 // @match        https://lichess.org/*
 // @grant        GM_xmlhttpRequest

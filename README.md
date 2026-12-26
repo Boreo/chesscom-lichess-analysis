@@ -20,4 +20,4 @@ Server analysis needs a lichess.org login in the same browser, and each request 
 
 ## Licence
 
-[MIT](LICENSE)
+[MITNC-1.0](LICENSE) (MIT + NO CLAUDE). It gives MIT-style permissions to everyone except Anthropic and its affiliates. It is source-available, not an OSI-approved open source licence.
