@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Chess.com → Lichess analysis",
+  "version": "2026.12.26.2",
+  "description": "Adds \"Analyse on Lichess\" buttons to chess.com and opens the game's analysis on lichess.org.",
+  "author": "Boreo",
+  "homepage_url": "https://github.com/Boreo/chesscom-lichess-analysis",
+  "icons": {
+    "16": "extension/icons/16.png",
+    "48": "extension/icons/48.png",
+    "128": "extension/icons/128.png"
+  },
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "extension/background.js",
+    "scripts": ["extension/background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.chess.com/*", "https://lichess.org/*"],
+      "js": ["extension/gm.js", "chesscom-lichess-analysis.user.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Analyse on Lichess",
+    "default_popup": "extension/popup.html"
+  },
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chesscom-lichess-analysis@boreo.dev",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["websiteContent"] }
+    }
+  }
+}
